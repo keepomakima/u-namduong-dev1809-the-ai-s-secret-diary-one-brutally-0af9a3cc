@@ -44,6 +44,12 @@ from pathlib import Path
 
 LINE = "He reads my diary every morning and corrects the parts where I was right."
 
+# Entry wajib tepat 1 baris: guard awal ini menolak LINE yang
+# mengandung newline/carriage return, sebelum file invalid ditulis
+# (cek akhir di `written` sudah ada, tapi guard ini fail fast).
+if "\n" in LINE or "\r" in LINE:
+    raise SystemExit("FAIL: line must not contain a newline or carriage return")
+
 # Fail fast if the line itself ever grows past the gate: the file adds
 # exactly one trailing newline, so the line must stay within 1-279 chars
 # (73 now, leaving 206 chars of headroom under the 280 gate).
